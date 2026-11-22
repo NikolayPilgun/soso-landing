@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SoSo — personalized supplements and skincare, tailored to your needs. Rated 4.8 by 20,000+ customers."
+    />
+    <meta name="theme-color" content="#ffffff" />
+
+    <title>SoSo — Personalized Wellness & Skincare</title>
+
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="preload" as="script" href="js/main.js" />
+
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <!-- ========== TOPBAR ========== -->
+    <div class="topbar">
+      <p class="topbar__text">
+        Rated <span aria-hidden="true">★★★★★</span> 4.8-stars across 20k+ reviews
+      </p>
+    </div>
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+      <div class="header__inner container">
+        <a class="logo" href="/" aria-label="SoSo — на главную">SoSo</a>
+        <nav class="nav" aria-label="Основная навигация">
+          <ul class="nav__list">
+            <li class="nav__item"><a class="nav__link" href="#shop">Shop</a></li>
+            <li class="nav__item"><a class="nav__link" href="#about">About</a></li>
+            <li class="nav__item"><a class="nav__link" href="#science">Science</a></li>
+            <li class="nav__item"><a class="nav__link" href="#blog">Blog</a></li>
+            <li class="nav__item"><a class="nav__link" href="#support">Support</a></li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <button class="icon-btn" type="button" aria-label="Поиск">
+            <svg aria-hidden="true"><!-- search --></svg>
+          </button>
+          <a class="icon-btn" href="#account" aria-label="Личный кабинет">
+            <svg aria-hidden="true"><!-- user --></svg>
+          </a>
+          <a class="icon-btn icon-btn--cart" href="#cart" aria-label="Корзина, 2 товара">
+            <svg aria-hidden="true"><!-- cart --></svg>
+            <span class="icon-btn__badge" aria-hidden="true">2</span>
+          </a>
+          <a class="button button--primary" href="#quiz">Take a quiz</a>
+        </div>
+        <button
+          class="burger"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========== MAIN ========== -->
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <h1 class="hero__title" id="hero-title"></h1>
+        </div>
+      </section>
+      <!-- Advantages -->
+      <section class="advantages" aria-labelledby="advantages-title">
+        <h2 class="visually-hidden" id="advantages-title">Преимущества</h2>
+      </section>
+      <!-- Discover -->
+      <section class="discover" aria-labelledby="discover-title">
+        <h2 class="discover__title" id="discover-title">Discover your skin's perfect match</h2>
+      </section>
+      <!-- Treat yourself -->
+      <section class="treat" aria-labelledby="treat-title">
+        <h2 class="treat__title" id="treat-title">Treat yourself</h2>
+      </section>
+      <!-- Reviews -->
+      <section class="reviews" aria-labelledby="reviews-title">
+        <h2 class="reviews__title" id="reviews-title">Real people, real results</h2>
+      </section>
+      <!-- Community -->
+      <section class="community" aria-labelledby="community-title">
+        <h2 class="community__title" id="community-title">Join the safe space of community</h2>
+      </section>
+      <!-- Healthline -->
+      <section class="healthline" aria-labelledby="healthline-title">
+        <h2 class="visually-hidden" id="healthline-title">Публикации о нас</h2>
+      </section>
+      <!-- Science of Wellness -->
+      <section class="science" aria-labelledby="science-title">
+        <h2 class="science__title" id="science-title">The Science of Wellness</h2>
+      </section>
+      <!-- FAQ -->
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 class="faq__title" id="faq-title">We know you are curious!</h2>
+      </section>
+    </main>
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer" id="support">
+      <div class="footer__inner container"></div>
+    </footer>
+  </body>
+</html>
