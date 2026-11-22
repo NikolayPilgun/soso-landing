@@ -1,0 +1,15 @@
+# ОС
+.DS_Store
+Thumbs.db
+
+# Редакторы
+.vscode/*
+!.vscode/settings.json
+.idea/
+
+# Node (даже без сборщика — на случай локальных пакетов)
+node_modules/
+npm-debug.log*
+
+# Временное
+*.log
