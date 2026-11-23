@@ -1,0 +1,23 @@
+/* ============================================
+   Точка входа. Порядок @import = порядок каскада.
+   Не менять без причины: специфичность и переопределения
+   зависят от порядка.
+   ============================================ */
+
+/* 1. Base — фундамент */
+@import url('base/reset.css');
+@import url('base/variables.css');
+@import url('base/typography.css');
+
+/* 2. Layout — скелеты и сетки */
+@import url('layout/container.css');
+@import url('layout/sections.css');
+
+/* 3. Components — от общего к частному */
+@import url('components/button.css');
+@import url('components/icon-btn.css');
+@import url('components/header.css');
+@import url('components/nav.css');
+@import url('components/burger.css');
+@import url('components/topbar.css');
+@import url('components/footer.css');

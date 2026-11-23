@@ -1,0 +1,73 @@
+/* ============================================
+   Design Tokens
+   Единственный источник правды для значений дизайна.
+   Хардкод цветов/размеров по компонентам запрещён.
+   ============================================ */
+
+:root {
+  /* ---------- Цвета ---------- */
+  --color-ink: #1a1a1a;
+  --color-body: #3d3d3d;
+  --color-muted: #6b6b6b;
+  --color-border: #e6e6e6;
+
+  --color-bg: #ffffff;
+  --color-bg-soft: #f6f5f1;
+  --color-bg-cream: #faf8f3;
+
+  --color-lime: #e8f27e;
+  --color-lime-hover: #dce86c;
+  --color-lilac: #ddd6f3;
+  --color-green: #2d5a3d;
+  --color-alert: #c8372d;
+
+  /* ---------- Типографика ---------- */
+  --font-serif: 'Lora', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  /* ---------- Отступы ---------- */
+  --spacing-2: 0.125rem; /* 2px */
+  --spacing-4: 0.25rem;
+  --spacing-8: 0.5rem;
+  --spacing-12: 0.75rem;
+  --spacing-16: 1rem;
+  --spacing-20: 1.25rem;
+  --spacing-24: 1.5rem;
+  --spacing-32: 2rem;
+  --spacing-40: 2.5rem;
+  --spacing-48: 3rem;
+  --spacing-64: 4rem;
+  --spacing-80: 5rem;
+  --spacing-96: 6rem;
+  --spacing-120: 7.5rem;
+  --spacing-160: 10rem;
+
+  /* ---------- Радиусы ---------- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* ---------- Тени ---------- */
+  --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.05);
+  --shadow-md: 0 4px 16px rgba(26, 26, 26, 0.08);
+  --shadow-lg: 0 12px 32px rgba(26, 26, 26, 0.1);
+
+  /* ---------- Переходы ---------- */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 150ms var(--ease-default);
+  --transition-base: 250ms var(--ease-default);
+  --transition-slow: 400ms var(--ease-default);
+
+  /* ---------- Слои (z-index) ---------- */
+  --z-header: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+
+  /* ---------- Контейнер и сетка ---------- */
+  --container-max: 1440px;
+  --container-pad: clamp(1rem, 4vw, 5rem);
+}
