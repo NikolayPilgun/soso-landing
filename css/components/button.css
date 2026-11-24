@@ -1,1 +1,87 @@
-/* button */
+/* ============================================
+   Button — базовый компонент + модификаторы.
+   Использование: <a class="btn btn--primary btn--sm">
+   ============================================ */
+
+.btn {
+  --btn-bg: transparent;
+  --btn-color: var(--color-ink);
+  --btn-border: 1px solid transparent;
+  --btn-pad-x: var(--spacing-24);
+  --btn-pad-y: var(--spacing-12);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+
+  padding: var(--btn-pad-y) var(--btn-pad-x);
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+  border: var(--btn-border);
+  border-radius: var(--radius-pill);
+
+  font-family: var(--font-sans);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+.btn:hover {
+  background-color: var(--btn-bg-hover, var(--btn-bg));
+  color: var(--btn-color-hover, var(--btn-color));
+  border-color: var(--btn-border-hover, var(--btn-border));
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+/* ===== Модификаторы цвета ===== */
+.btn--primary {
+  --btn-bg: var(--color-lime);
+  --btn-color: var(--color-ink);
+  --btn-bg-hover: var(--color-lime-hover);
+}
+.btn--dark {
+  --btn-bg: var(--color-ink);
+  --btn-color: #ffffff;
+  --btn-color-hover: #ffffff;
+  --btn-bg-hover: #333333;
+}
+.btn--outline {
+  --btn-border: 1px solid var(--color-ink);
+  --btn-color: var(--color-ink);
+  --btn-bg-hover: var(--color-ink);
+  --btn-color-hover: #ffffff;
+}
+/* ===== Модификаторы размера ===== */
+.btn--sm {
+  --btn-pad-y: var(--spacing-8);
+  --btn-pad-x: var(--spacing-20);
+  font-size: 0.875rem; /* 14 */
+}
+.btn--lg {
+  --btn-pad-y: var(--spacing-16);
+  --btn-pad-x: var(--spacing-32);
+  font-size: 1rem;
+}

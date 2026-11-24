@@ -1,1 +1,65 @@
-/* icon-btn */
+/* ============================================
+   Icon Button — круглая кнопка-иконка.
+   Использование: <button class="icon-btn">
+   ============================================ */
+
+.icon-btn {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.5rem; /* 40px */
+  height: 2.5rem; /* 40px */
+  padding: 0;
+
+  color: var(--color-ink);
+  background: transparent;
+  border-radius: var(--radius-circle);
+  border: none;
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background-color: var(--color-bg-soft);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.icon-btn__icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Бейдж количества товаров */
+.icon-btn__badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.125rem; /* 18px */
+  height: 1.125rem;
+
+  padding: 0 0.3rem;
+
+  font-family: var(--font-sans);
+  font-size: 0.625rem; /* 10px */
+  font-weight: 600;
+  line-height: 1;
+  color: #ffffff;
+  background-color: var(--color-alert);
+  border-radius: var(--radius-pill);
+}

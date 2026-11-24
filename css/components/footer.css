@@ -1,1 +1,12 @@
-/* footer */
+/* footer.css */
+.footer {
+  padding-block: var(--spacing-40);
+  background-color: var(--color-bg-cream);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer__copy {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  text-align: center;
+}
