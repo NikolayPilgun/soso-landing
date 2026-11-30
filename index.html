@@ -119,10 +119,76 @@
 
     <!-- ========== MAIN ========== -->
     <main id="main">
-      <!-- Hero -->
+      <!-- ===== HERO ===== -->
       <section class="hero" aria-labelledby="hero-title">
-        <div class="container">
-          <h1 class="hero__title" id="hero-title"></h1>
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <h1 class="hero__title" id="hero-title">
+              Live your best life with personalized wellness
+            </h1>
+
+            <p class="hero__lead">
+              A daily habit tailored to your unique biology, backed by real science.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--dark btn--lg hero__cta" href="#quiz">
+                Take the quiz
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <span class="hero__note">Takes only 3 minutes</span>
+            </div>
+          </div>
+
+          <div class="hero__media">
+            <!-- Основное вертикальное фото -->
+            <div class="hero__image-wrapper hero__image-wrapper--main">
+              <img
+                class="hero__img"
+                src="assets/images/hero-main.jpg"
+                alt="Woman holding personalized SoSo wellness supplements"
+                width="480"
+                height="620"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+
+            <!-- Второстепенное перекрывающее фото (продукт) -->
+            <div class="hero__image-wrapper hero__image-wrapper--secondary">
+              <img
+                class="hero__img"
+                src="assets/images/hero-detail.jpg"
+                alt="Close-up of SoSo vitamin capsules container"
+                width="280"
+                height="340"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <!-- Плавающий бейдж качества -->
+            <div class="hero__badge">
+              <span class="hero__badge-icon" aria-hidden="true">🌿</span>
+              <div class="hero__badge-text">
+                <strong>100% Organic</strong>
+                <span>Clinically tested</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
       <!-- Advantages -->
