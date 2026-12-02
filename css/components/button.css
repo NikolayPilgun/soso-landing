@@ -85,3 +85,28 @@
   --btn-pad-x: var(--spacing-32);
   font-size: 1rem;
 }
+/* Кнопка с «жёсткой» тенью — brutalist-стиль из макета */
+.btn--lime {
+  --btn-bg: var(--color-lime);
+  --btn-color: var(--color-ink);
+  --btn-bg-hover: var(--color-lime-hover);
+}
+
+.btn--shadow {
+  --btn-shadow: 4px 4px 0 var(--color-ink);
+  box-shadow: var(--btn-shadow);
+  transition:
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.btn--shadow:hover {
+  box-shadow: 2px 2px 0 var(--color-ink);
+  transform: translate(2px, 2px);
+}
+
+.btn--shadow:active {
+  box-shadow: 0 0 0 var(--color-ink);
+  transform: translate(4px, 4px);
+}

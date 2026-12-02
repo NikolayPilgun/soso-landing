@@ -1,0 +1,313 @@
+/* ============================================
+   Discover — секция с табами и горизонтальной
+   каруселью товаров.
+   ============================================ */
+
+.discover {
+  padding-block: clamp(var(--spacing-64), 8vw, var(--spacing-120));
+  background-color: var(--color-lilac);
+}
+
+/* ---------- Надзаголовок и заголовок ---------- */
+
+.discover__eyebrow {
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin-bottom: var(--spacing-16);
+}
+.discover__title {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 5vw, 4.5rem); /* 36 → 72 */
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin-bottom: clamp(var(--spacing-40), 5vw, var(--spacing-64));
+}
+/* ---------- Табы ---------- */
+.discover__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--spacing-48);
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+
+  padding: var(--spacing-16) var(--spacing-16) var(--spacing-20);
+  background: transparent;
+  border: none;
+  position: relative;
+  cursor: pointer;
+
+  transition: color var(--transition-fast);
+}
+/* Толстая чёрная линия под активным табом */
+.tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px; /* накладывается на общую линию */
+  height: 3px;
+  background-color: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition-base);
+}
+
+.tab--active::after,
+.tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+.tab__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-ink);
+  transition: opacity var(--transition-fast);
+}
+.tab__subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+
+.tab:hover .tab__title {
+  opacity: 0.7;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+/* ---------- Панель и карусель ---------- */
+
+.discover__panel {
+  position: relative;
+}
+
+.discover__carousel {
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  /* Скрываем скроллбар во всех браузерах */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: var(--spacing-8);
+}
+
+.discover__carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.discover__track {
+  display: flex;
+  gap: clamp(var(--spacing-16), 2vw, var(--spacing-32));
+  padding-inline: 0 var(--spacing-48); /* правый паддинг — чтобы последняя карточка не прилипала */
+}
+/* ---------- Карточка товара ---------- */
+
+.product-card {
+  flex: 0 0 clamp(15rem, 22vw, 20rem); /* 240 → 320px */
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card__header {
+  margin-bottom: var(--spacing-16);
+}
+
+.product-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem); /* 20 → 24 */
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-ink);
+  margin-bottom: var(--spacing-4);
+}
+
+.product-card__subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.product-card__media {
+  overflow: hidden;
+  background-color: #f4f4f4;
+}
+
+.product-card__media--circle {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  margin-bottom: var(--spacing-24);
+}
+
+.product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-card__btn {
+  align-self: stretch;
+  margin-top: auto;
+}
+/* ---------- Карточка-CTA ---------- */
+
+.product-card--cta {
+  position: relative;
+  flex: 0 0 clamp(17rem, 26vw, 23rem); /* шире остальных */
+  aspect-ratio: 3 / 4.2;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.product-card__media--photo {
+  width: 100%;
+  height: 100%;
+}
+
+.product-card__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(var(--spacing-20), 2.5vw, var(--spacing-32));
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 26, 26, 0.25) 0%,
+    rgba(26, 26, 26, 0) 40%,
+    rgba(26, 26, 26, 0.35) 100%
+  );
+}
+
+.product-card__cta-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem); /* 28 → 36 */
+  line-height: 1.1;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.product-card__cta-btn {
+  align-self: center;
+  min-width: 70%;
+}
+/* ---------- Стрелки ---------- */
+
+.discover__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: var(--color-ink);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.discover__arrow:hover {
+  background-color: #333333;
+}
+
+.discover__arrow:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.discover__arrow--prev {
+  left: -1.5rem;
+}
+
+.discover__arrow--next {
+  right: -1.5rem;
+}
+
+.discover__arrow[disabled],
+.discover__arrow[hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 1024px) {
+  .discover__arrow--prev {
+    left: -0.75rem;
+  }
+
+  .discover__arrow--next {
+    right: -0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .discover__tabs {
+    grid-template-columns: 1fr;
+    border-bottom: none;
+    gap: var(--spacing-8);
+    margin-bottom: var(--spacing-32);
+  }
+
+  .tab {
+    align-items: flex-start;
+    padding: var(--spacing-12) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tab::after {
+    bottom: -1px;
+  }
+
+  .product-card {
+    flex: 0 0 72vw;
+  }
+
+  .product-card--cta {
+    flex: 0 0 78vw;
+  }
+
+  .discover__arrow--prev {
+    display: none; /* на мобилке обходимся свайпом */
+  }
+
+  .discover__arrow--next {
+    right: 0.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}

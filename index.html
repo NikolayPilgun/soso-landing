@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="css/main.css" />
     <link rel="preload" as="script" href="js/main.js" />
 
-    <script src="js/main.js" defer></script>
+    <script src="js/main.js" type="module"></script>
   </head>
   <body>
     <!-- ===== TOPBAR ===== -->
@@ -274,9 +274,191 @@
           </ul>
         </div>
       </section>
-      <!-- Discover -->
+      <!-- ===== DISCOVER ===== -->
       <section class="discover" aria-labelledby="discover-title">
-        <h2 class="discover__title" id="discover-title">Discover your skin's perfect match</h2>
+        <div class="container">
+          <p class="discover__eyebrow">#DESIGNED FOR EVERYBODY</p>
+          <h2 class="discover__title" id="discover-title">Discover your skin's perfect match.</h2>
+
+          <!-- Табы -->
+          <div class="discover__tabs" role="tablist" aria-label="Product categories">
+            <button
+              class="tab tab--active"
+              type="button"
+              role="tab"
+              id="tab-supplements"
+              aria-selected="true"
+              aria-controls="panel-supplements"
+            >
+              <span class="tab__title">Supplement Series</span>
+              <span class="tab__title">Your daily routine</span>
+            </button>
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id="tab-must-haves"
+              aria-selected="false"
+              aria-controls="panel-must-haves"
+              tabindex="-1"
+            >
+              <span class="tab__title">Must haves</span>
+              <span class="tab__subtitle">Essential for holistic health</span>
+            </button>
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id="tab-bundles"
+              aria-selected="false"
+              aria-controls="panel-bundles"
+              tabindex="-1"
+            >
+              <span class="tab__title">Bundles &amp; Kits</span>
+              <span class="tab__subtitle">Packages for daily needs</span>
+            </button>
+          </div>
+          <!-- Панель: Supplement Series -->
+
+          <div
+            class="discover__panel"
+            role="tabpanel"
+            id="panel-supplements"
+            aria-labelledby="tab-supplements"
+          >
+            <div class="discover__carousel">
+              <div class="discover__track">
+                <!-- Карточка-CTA -->
+                <article class="product-card product-card--cta">
+                  <div class="product-card__media product-card__media--photo">
+                    <img
+                      class="product-card__img"
+                      src="assets/images/discover-cta.jpg"
+                      alt="Close-up portrait of a woman's face"
+                      width="340"
+                      height="480"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="product-card__overlay">
+                    <p class="product-card__cta-title">Find the<br />perfect fit for<br />you</p>
+                    <a class="btn btn--lime btn--shadow product-card__cta-btn" href="#quiz">
+                      Take the quiz
+                    </a>
+                  </div>
+                </article>
+                <!-- Товар 1 -->
+                <article class="product-card">
+                  <header class="product-card__header">
+                    <h3 class="product-card__title">Multivitamin 18+</h3>
+                    <p class="product-card__subtitle">Personalized prescription skin care</p>
+                  </header>
+                  <div class="product-card__media product-card__media--circle">
+                    <img
+                      class="product-card__img"
+                      src="assets/images/product-1.png"
+                      alt="Multivitamin 18+ bottle with capsules"
+                      width="320"
+                      height="320"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <button class="btn btn--lime btn--shadow product-card__btn" type="button">
+                    Add to cart - $12
+                  </button>
+                </article>
+                <!-- Товар 2 -->
+                <article class="product-card">
+                  <header class="product-card__header">
+                    <h3 class="product-card__title">Postnatal Multivitamin</h3>
+                    <p class="product-card__subtitle">Personalized prescription skin care</p>
+                  </header>
+                  <div class="product-card__media product-card__media--circle">
+                    <img
+                      class="product-card__img"
+                      src="assets/images/product-1.png"
+                      alt="Postnatal Multivitamin bottle with capsules"
+                      width="320"
+                      height="320"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <button class="btn btn--lime btn--shadow product-card__btn" type="button">
+                    Add to cart - $12
+                  </button>
+                </article>
+                <!-- Товар 3 -->
+                <article class="product-card">
+                  <header class="product-card__header">
+                    <h3 class="product-card__title">Vito-min</h3>
+                    <p class="product-card__subtitle">Personalized prescription skin care</p>
+                  </header>
+                  <div class="product-card__media product-card__media--circle">
+                    <img
+                      class="product-card__img"
+                      src="assets/images/product-1.png"
+                      alt="Vito-min bottle with capsules"
+                      width="320"
+                      height="320"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <button class="btn btn--lime btn--shadow product-card__btn" type="button">
+                    Add to cart - $12
+                  </button>
+                </article>
+                <!-- Товар 4 -->
+                <article class="product-card">
+                  <header class="product-card__header">
+                    <h3 class="product-card__title">Magnesium Complex</h3>
+                    <p class="product-card__subtitle">Personalized prescription skin care</p>
+                  </header>
+                  <div class="product-card__media product-card__media--circle">
+                    <img
+                      class="product-card__img"
+                      src="assets/images/product-1.png"
+                      alt="Magnesium Complex bottle with capsules"
+                      width="320"
+                      height="320"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <button class="btn btn--lime btn--shadow product-card__btn" type="button">
+                    Add to cart - $12
+                  </button>
+                </article>
+              </div>
+            </div>
+
+            <!-- Кнопки карусели -->
+            <button
+              class="discover__arrow discover__arrow--prev"
+              type="button"
+              aria-label="Previous products"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 12H5"></path>
+                <path d="m12 19-7-7 7-7"></path>
+              </svg>
+            </button>
+          </div>
+          <!-- Остальные панели — в этапе с JS -->
+        </div>
       </section>
       <!-- Treat yourself -->
       <section class="treat" aria-labelledby="treat-title">

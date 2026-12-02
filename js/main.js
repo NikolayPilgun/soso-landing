@@ -1,15 +1,29 @@
 /**
- * Точка входа.
- * Скрипт подключён с defer — DOM на момент выполнения готов.
+ * Точка входа SoSo.
+ * Скрипт подключён с type="module" — deferred by default,
+ * DOM гарантированно готов к моменту выполнения.
  */
 
 'use strict';
 
-// Модули подключаем по мере появления секций:
-// import initMobileMenu from "./modules/mobile-menu.js";
-// import initTabs from "./modules/tabs.js";
-// ...
+import initCarousel from './modules/discover-carousel.js';
 
-document.addEventListener('DOMContentLoaded', () => {
-  console.log('[SoSo] main.js initialized');
-});
+// Инициализация всех интерактивных блоков страницы.
+function init() {
+  // Карусели — их может быть несколько на странице.
+  document.querySelectorAll('.discover__panel').forEach((panel) => initCarousel(panel));
+
+  // Следующие модули добавляются здесь по мере появления секций:
+  // initTabs();
+  // initMobileMenu();
+  // initAccordion();
+}
+
+// Модули выполняются до DOMContentLoaded (deferred),
+// но страховка нужна на случай подключения без type="module"
+// или загрузки main.js асинхронно позже.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
