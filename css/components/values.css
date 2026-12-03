@@ -1,0 +1,114 @@
+/* ============================================
+   Values — секция с 4 ценностями.
+   Полоса карточек выходит за границы контейнера,
+   каждая карточка — горизонтальная композиция
+   «иконка слева + текст справа».
+   ============================================ */
+
+.values {
+  padding-block: clamp(var(--spacing-64), 7vw, var(--spacing-120));
+  background-color: var(--color-bg-cream);
+  overflow: hidden; /* подрезаем вылезающие за экран элементы */
+}
+
+/* ---------- Заголовок ---------- */
+
+.values__title {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.2vw, 3.75rem); /* 32 → 60 */
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  max-width: 52rem;
+  margin-inline: auto;
+  margin-bottom: clamp(var(--spacing-48), 6vw, var(--spacing-80));
+}
+
+/* ---------- Полоса ---------- */
+
+.values__band {
+  /* карточки тянутся на всю ширину экрана и выходят за контейнер */
+  width: 100%;
+}
+
+.values__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(15rem, 1fr));
+  gap: clamp(var(--spacing-16), 2vw, var(--spacing-24));
+
+  list-style: none;
+  margin: 0;
+  padding-inline: 0;
+}
+
+/* ---------- Карточка ---------- */
+
+.value-card {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(var(--spacing-16), 1.6vw, var(--spacing-20));
+
+  padding: clamp(var(--spacing-24), 2.6vw, var(--spacing-32));
+
+  background-color: var(--color-bg);
+  border-radius: clamp(var(--radius-lg), 2vw, var(--radius-2xl));
+  box-shadow: 0 1px 2px rgba(26, 26, 26, 0.04);
+
+  min-height: 8.5rem; /* ~136px — карточки одной высоты */
+}
+
+.value-card__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--color-ink);
+  padding-top: 1px; /* оптическое выравнивание по первой строке текста */
+}
+
+.value-card__text {
+  font-family: var(--font-sans);
+  font-size: clamp(0.875rem, 1.1vw, 0.9375rem); /* 14 → 15 */
+  line-height: 1.5;
+  color: var(--color-body);
+  margin: 0;
+}
+
+.value-card__text strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 1280px) {
+  .values__list {
+    grid-template-columns: repeat(4, minmax(13rem, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .values__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline: var(--spacing-24);
+  }
+}
+
+@media (max-width: 640px) {
+  .values__list {
+    grid-template-columns: 1fr;
+    padding-inline: var(--spacing-16);
+  }
+
+  .value-card {
+    min-height: 0;
+  }
+}
+
+/* ---------- Уменьшенная анимация ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .value-card {
+    transition: none;
+  }
+}
