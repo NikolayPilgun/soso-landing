@@ -1,0 +1,126 @@
+/* ============================================
+   FAQ / Accordion
+   ============================================ */
+
+.faq {
+  padding-block: clamp(var(--spacing-64), 8vw, var(--spacing-120));
+  background-color: var(--color-bg);
+}
+
+.faq__eyebrow {
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin-bottom: var(--spacing-12);
+}
+
+.faq__title {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin-bottom: clamp(var(--spacing-48), 6vw, var(--spacing-80));
+}
+
+/* ---------- Правая колонка: Аккордеон (details/summary) ---------- */
+
+.faq__accordion {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(26, 26, 26, 0.12);
+}
+
+.faq-item:first-child {
+  border-top: 1px solid rgba(26, 26, 26, 0.12);
+}
+
+.faq-item__trigger {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  padding-block: var(--spacing-24);
+  cursor: pointer;
+  user-select: none;
+}
+
+.faq-item__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item__question {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  font-weight: 500;
+  color: var(--color-ink);
+  line-height: 1.4;
+}
+
+/* Иконка переключения + / − через чистый CSS */
+.faq-item__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(26, 26, 26, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.faq-item__icon::before,
+.faq-item__icon::after {
+  content: '';
+  position: absolute;
+  background-color: var(--color-ink);
+  transition: transform var(--transition-fast);
+}
+
+/* Горизонтальная черта */
+.faq-item__icon::before {
+  width: 10px;
+  height: 1.5px;
+}
+
+/* Вертикальная черта */
+.faq-item__icon::after {
+  width: 1.5px;
+  height: 10px;
+}
+
+/* При открытии вертикальная черта исчезает, оставляя минус */
+.faq-item[open] .faq-item__icon::after {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+.faq-item[open] .faq-item__icon {
+  border-color: var(--color-ink);
+  background-color: rgba(26, 26, 26, 0.05);
+}
+
+.faq-item__content {
+  padding-bottom: var(--spacing-24);
+}
+
+.faq-item__content p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-body);
+  margin: 0;
+}
