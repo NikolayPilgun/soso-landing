@@ -1,0 +1,78 @@
+/* ============================================
+   Community — полноширинный баннер с фото
+   и текстом поверх.
+   ============================================ */
+
+.community {
+  padding-block: clamp(var(--spacing-32), 4vw, var(--spacing-64));
+  background-color: var(--color-bg);
+}
+.community__banner {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+  min-height: 22rem;
+  display: flex;
+}
+.community__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Затемнение для читаемости текста */
+.community__banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    105deg,
+    rgba(26, 26, 26, 0.42) 0%,
+    rgba(26, 26, 26, 0.18) 45%,
+    rgba(26, 26, 26, 0) 70%
+  );
+}
+.community__overlay {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(var(--spacing-24), 3vw, var(--spacing-40));
+  padding: clamp(var(--spacing-32), 4vw, var(--spacing-64));
+  max-width: 40rem;
+}
+.community__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.875rem, 3.4vw, 3rem); /* 30 → 48 */
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  margin: 0;
+}
+.community__btn {
+  align-self: flex-start; /* кнопка по ширине текста, не растянута */
+  font-size: 0.9375rem;
+  padding: var(--spacing-12) var(--spacing-24);
+}
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 768px) {
+  .community__banner {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .community__overlay {
+    max-width: 100%;
+    padding: var(--spacing-24);
+  }
+
+  .community__banner::before {
+    background: linear-gradient(180deg, rgba(26, 26, 26, 0.5) 0%, rgba(26, 26, 26, 0.15) 60%);
+  }
+}

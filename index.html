@@ -692,21 +692,213 @@
         </div>
       </section>
 
-      <!-- Community -->
+      <!-- ===== COMMUNITY BANNER ===== -->
       <section class="community" aria-labelledby="community-title">
-        <h2 class="community__title" id="community-title">Join the safe space of community</h2>
+        <div class="container">
+          <div class="community__banner">
+            <img
+              class="community__img"
+              src="assets/images/community-bg.jpg"
+              alt="Две руки тянутся друг к другу на фоне заката"
+              width="1200"
+              height="520"
+              loading="lazy"
+              decoding="async"
+            />
+
+            <div class="community__overlay">
+              <h2 class="community__title" id="community-title">
+                Join the safe space of community!
+              </h2>
+
+              <a class="btn btn--lime btn--shadow community__btn" href="#community-signup">
+                Join today - it's free
+              </a>
+            </div>
+          </div>
+        </div>
       </section>
-      <!-- Healthline -->
-      <section class="healthline" aria-labelledby="healthline-title">
-        <h2 class="visually-hidden" id="healthline-title">Публикации о нас</h2>
+
+      <!-- ===== PRESS QUOTE ===== -->
+      <section class="press" aria-labelledby="press-title">
+        <div class="container press__inner">
+          <h2 class="press__title" id="press-title">
+            <span class="press__logo">healthline</span>
+            <span class="press__says">says</span>
+          </h2>
+
+          <div class="press__quote-wrap">
+            <span class="press__mark" aria-hidden="true">&ldquo;</span>
+
+            <blockquote class="press__quote">
+              Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
+              laudantium, totam rem aperiam.
+            </blockquote>
+
+            <button class="press__arrow" type="button" aria-label="Следующая цитата">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="press__dots" role="tablist" aria-label="Цитаты прессы">
+            <button
+              class="press__dot press__dot--active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-label="Цитата 1"
+            ></button>
+            <button
+              class="press__dot"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-label="Цитата 2"
+            ></button>
+            <button
+              class="press__dot"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-label="Цитата 3"
+            ></button>
+            <button
+              class="press__dot"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-label="Цитата 4"
+            ></button>
+          </div>
+        </div>
       </section>
-      <!-- Science of Wellness -->
-      <section class="science" aria-labelledby="science-title">
-        <h2 class="science__title" id="science-title">The Science of Wellness</h2>
-      </section>
-      <!-- FAQ -->
-      <section class="faq" aria-labelledby="faq-title">
-        <h2 class="faq__title" id="faq-title">We know you are curious!</h2>
+      <!-- ===== SCIENCE OF WELLNESS ===== -->
+      <section class="wellness" aria-labelledby="wellness-title">
+        <div class="container">
+          <p class="wellness__eyebrow">#EVIDENCE-BASED INFORMATION</p>
+          <h2 class="wellness__title" id="wellness-title">The Science of Wellness</h2>
+
+          <ul class="wellness__list">
+            <li class="article-card">
+              <a class="article-card__link" href="#article-1">
+                <img
+                  class="article-card__img"
+                  src="assets/images/article-1.jpg"
+                  alt=""
+                  width="420"
+                  height="520"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="article-card__body">
+                  <h3 class="article-card__title">14 Supplements to Manage Your Cortisol Levels</h3>
+                  <p class="article-card__meta">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    5 mins read
+                  </p>
+                </div>
+              </a>
+            </li>
+
+            <li class="article-card">
+              <a class="article-card__link" href="#article-2">
+                <img
+                  class="article-card__img"
+                  src="assets/images/article-2.jpg"
+                  alt=""
+                  width="420"
+                  height="520"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="article-card__body">
+                  <h3 class="article-card__title">
+                    What are the Best Vitamins to Help Brain Fog? Experts Explain
+                  </h3>
+                  <p class="article-card__meta">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    5 mins read
+                  </p>
+                </div>
+              </a>
+            </li>
+
+            <li class="article-card">
+              <a class="article-card__link" href="#article-3">
+                <img
+                  class="article-card__img"
+                  src="assets/images/article-3.jpg"
+                  alt=""
+                  width="420"
+                  height="520"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="article-card__body">
+                  <h3 class="article-card__title">
+                    The Ultimate Guide to Superfoods, unlock your nutrition
+                  </h3>
+                  <p class="article-card__meta">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    5 mins read
+                  </p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
       </section>
     </main>
     <!-- ========== FOOTER ========== -->
