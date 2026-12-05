@@ -1,12 +1,151 @@
-/* footer.css */
+/* ============================================
+   Footer — двухколоночный: текст + фото.
+   ============================================ */
+
 .footer {
-  padding-block: var(--spacing-40);
-  background-color: var(--color-bg-cream);
-  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100svh; /* на весь экран как в макете */
+  background-color: #fdf7e3;
 }
 
-.footer__copy {
-  font-size: 0.875rem;
-  color: var(--color-muted);
+/* ---------- Левая панель ---------- */
+
+.footer__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(var(--spacing-32), 5vw, var(--spacing-80));
+}
+
+.footer__inner {
+  width: 100%;
+  max-width: 30rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+}
+
+.footer__eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin: 0 0 var(--spacing-16);
+}
+
+.footer__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin: 0 0 var(--spacing-16);
+}
+
+.footer__subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.1vw, 1rem);
+  line-height: 1.5;
+  color: var(--color-body);
+  margin: 0 0 clamp(var(--spacing-40), 5vw, var(--spacing-64));
+}
+
+/* ---------- Соцсети ---------- */
+
+.footer__social {
+  list-style: none;
+  margin: 0 0 clamp(var(--spacing-48), 6vw, var(--spacing-80));
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--spacing-20), 2.4vw, var(--spacing-32));
+  width: fit-content;
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-20);
+  text-decoration: none;
+  color: var(--color-ink);
+  transition: opacity var(--transition-fast);
+}
+
+.footer__social-link:hover {
+  opacity: 0.6;
+}
+
+.footer__social-link:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.footer__social-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-ink);
+}
+
+.footer__social-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  line-height: 1.15;
+}
+
+.footer__social-text strong {
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.footer__social-text span {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+/* ---------- Копирайт ---------- */
+
+.footer__copy {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+/* ---------- Правая панель: фото ---------- */
+
+.footer__media {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 900px) {
+  .footer {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .footer__media {
+    aspect-ratio: 4 / 3;
+    order: -1; /* фото сверху на мобилке */
+  }
 }
